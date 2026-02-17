@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shiksha Nepal — Education for Every Mountain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --crimson: #C0392B;
+      --deep-red: #7B1A10;
+      --gold: #D4A843;
+      --gold-light: #F0C96B;
+      --ink: #0F0D0B;
+      --warm-white: #FAF6F0;
+      --cream: #F2EAD8;
+      --mountain: #2C3A4A;
+      --sage: #6B8C6B;
+      --text-muted: #7A6E64;
+      --border: rgba(192,57,43,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5vw;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250,246,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--crimson);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--crimson); }
+
+    .nav-cta {
+      background: var(--crimson);
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+    .nav-cta:hover { background: var(--deep-red); color: white !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 8vw 5vw 8vw 8vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--crimson);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { background: var(--deep-red); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 1rem 2rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--warm-white); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── HERO RIGHT (Mountain Visual) ─── */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mountain-scene {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    .mountain-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Floating cards on hero right */
+    .float-card {
+      position: absolute;
+      background: white;
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      animation: float 4s ease-in-out infinite;
+    }
+    .float-card:nth-child(2) { animation-delay: -1s; }
+    .float-card:nth-child(3) { animation-delay: -2s; }
+
+    .float-card-1 {
+      top: 25%;
+      left: 8%;
+      min-width: 180px;
+    }
+    .float-card-2 {
+      top: 55%;
+      right: 8%;
+      min-width: 160px;
+    }
+    .float-card-3 {
+      top: 75%;
+      left: 20%;
+      min-width: 200px;
+    }
+
+    .fc-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .fc-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fc-sub {
+      font-size: 0.78rem;
+      color: var(--sage);
+      margin-top: 0.2rem;
+    }
+    .fc-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #7A5A00;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      margin-top: 0.4rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── ANNOUNCEMENT BANNER ─── */
+    .banner {
+      background: var(--crimson);
+      color: white;
+      padding: 0.85rem 5vw;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .banner strong { font-weight: 700; }
+    .banner a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 100px 8vw; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--crimson);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--crimson); }
+
+    .section-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .how-section::before {
+      content: 'शिक्षा';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 18rem;
+      font-weight: 900;
+      color: rgba(192,57,43,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .how-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 5rem;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .step-card {
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .step-card:hover {
+      background: var(--ink);
+      transform: translateY(-4px);
+    }
+    .step-card:hover .step-title,
+    .step-card:hover .step-desc { color: white; }
+    .step-card:hover .step-num { color: var(--gold); }
+
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--crimson);
+      letter-spacing: 0.12em;
+      margin-bottom: 1.5rem;
+    }
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      transition: color 0.3s;
+    }
+    .step-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-section {}
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--crimson);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover { border-color: var(--crimson); box-shadow: 0 12px 40px rgba(192,57,43,0.08); }
+    .feature-card:hover::before { transform: scaleY(1); }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+    .feature-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .feature-tag {
+      margin-top: 1.2rem;
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* ─── COURSES SECTION ─── */
+    .courses-section {
+      background: var(--ink);
+      color: white;
+    }
+    .courses-section .section-title { color: white; }
+    .courses-section .section-title em { color: var(--gold); }
+    .courses-section .section-label { color: var(--gold); }
+    .courses-section .section-label::before { background: var(--gold); }
+    .courses-section .section-desc { color: rgba(255,255,255,0.55); }
+
+    .courses-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .course-filters {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.5rem 1.1rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--crimson);
+      color: white;
+      border-color: var(--crimson);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+    }
+
+    .course-card {
+      background: rgba(255,255,255,0.04);
+      padding: 2rem 1.8rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .course-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,57,43,0.12), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .course-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(192,57,43,0.3); }
+    .course-card:hover::after { opacity: 1; }
+
+    .course-emoji { font-size: 2rem; margin-bottom: 1rem; }
+    .course-level {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .course-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .course-meta {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 1rem;
+    }
+    .course-students {
+      font-size: 0.78rem;
+      color: var(--sage);
+      margin-top: 0.5rem;
+    }
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* ─── IMPACT SECTION ─── */
+    .impact-section {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .impact-visual {
+      position: relative;
+    }
+
+    .impact-map {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--warm-white);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pulse-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      animation: pulse 2s ease-out infinite;
+    }
+    .pulse-dot:nth-child(2)::after { animation-delay: 0.3s; }
+    .pulse-dot:nth-child(3)::after { animation-delay: 0.6s; }
+    .pulse-dot:nth-child(4)::after { animation-delay: 0.9s; }
+    .pulse-dot:nth-child(5)::after { animation-delay: 1.2s; }
+    .pulse-dot:nth-child(6)::after { animation-delay: 1.5s; }
+
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 0.8; }
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    .impact-stats-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .impact-stat {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .impact-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1;
+      min-width: 120px;
+      text-align: right;
+    }
+    .impact-stat-info {}
+    .impact-stat-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .impact-stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .impact-progress {
+      margin-top: 0.8rem;
+      height: 3px;
+      background: rgba(192,57,43,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .impact-progress-fill {
+      height: 100%;
+      background: var(--crimson);
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section {}
+
+    .testimonials-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .testimonial-card.featured {
+      background: var(--ink);
+      border-color: transparent;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--crimson);
+      opacity: 0.3;
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+    }
+    .testimonial-card.featured .quote-mark { opacity: 0.2; }
+
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-top: 2rem;
+    }
+    .testimonial-card.featured .testimonial-text { color: white; }
+
+    .testimonial-author {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .testimonial-card.featured .author-name { color: white; }
+    .author-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .testimonial-card.featured .author-role { color: rgba(255,255,255,0.5); }
+    .author-location {
+      font-size: 0.72rem;
+      color: var(--sage);
+      margin-top: 0.15rem;
+    }
+
+    /* ─── JOIN SECTION ─── */
+    .join-section {
+      background: var(--crimson);
+      color: white;
+      text-align: center;
+      padding: 120px 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .join-section::before {
+      content: '✦';
+      position: absolute;
+      font-size: 40rem;
+      opacity: 0.03;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+    }
+
+    .join-section .section-title { color: white; max-width: 700px; margin: 0 auto 1.5rem; }
+    .join-section .section-desc { color: rgba(255,255,255,0.7); margin: 0 auto 3rem; text-align: center; }
+
+    .join-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--crimson);
+      padding: 1rem 2.2rem;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    .btn-ghost {
+      background: transparent;
+      color: white;
+      padding: 1rem 2.2rem;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: white;
+      padding: 80px 8vw 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .nav-logo { font-size: 1.6rem; }
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+    .footer-nepali {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-top: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-col-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .footer-links a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-love {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-love span { color: var(--crimson); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .how-steps { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 5vw; }
+      nav { padding: 0 5vw; }
+      .nav-links { display: none; }
+      .how-header { grid-template-columns: 1fr; gap: 2rem; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .courses-header { flex-direction: column; align-items: start; gap: 1.5rem; }
+      .testimonials-header { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,13,11,0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--warm-white);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 4px;
+      overflow: hidden;
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from { transform: scale(0.95) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      background: var(--crimson);
+      color: white;
+      padding: 2rem 2.5rem;
+    }
+    .modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .modal-header p { font-size: 0.9rem; opacity: 0.8; margin-top: 0.4rem; }
+    .modal-body { padding: 2.5rem; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-group input, .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      background: white;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--crimson);
+    }
+    .modal-footer { padding: 0 2.5rem 2.5rem; display: flex; gap: 1rem; }
+    .btn-close {
+      background: none;
+      border: 1.5px solid rgba(0,0,0,0.15);
+      padding: 0.8rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 0.88rem;
+    }
+    .btn-close:hover { background: var(--cream); }
+
+    /* Nepal flag detail */
+    .nepal-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── THANK YOU SCREEN ─── */
+    .modal-form-view, .modal-thanks-view {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .modal-thanks-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3.5rem 2.5rem;
+      animation: thanksFadeIn 0.5s ease both;
+    }
+    .modal-thanks-view.visible {
+      display: flex;
+    }
+
+    @keyframes thanksFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .thanks-checkmark {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--sage), #4A7C4A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+    .thanks-checkmark::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      animation: checkPulse 1.5s ease-out 0.3s both;
+      opacity: 0;
+    }
+    @keyframes checkPulse {
+      from { transform: scale(1); opacity: 0.7; }
+      to { transform: scale(1.6); opacity: 0; }
+    }
+    .thanks-checkmark svg {
+      width: 32px;
+      height: 32px;
+      stroke: white;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .thanks-checkmark svg path {
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck 0.5s ease 0.2s forwards;
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .thanks-nepali {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+    .thanks-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+    .thanks-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 340px;
+      margin-bottom: 2rem;
+    }
+
+    .thanks-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      width: 100%;
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .thanks-detail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .thanks-detail-row .td-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .thanks-detail-row strong {
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .thanks-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      width: 100%;
+    }
+    .thanks-share {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+    .share-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .share-btn:hover { border-color: var(--crimson); color: var(--crimson); background: rgba(192,57,43,0.04); }
+
+    .thanks-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1rem auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <strong>🎉 New:</strong> Offline learning packs now available for remote areas. <a href="#">Download free →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">Shiksha<span>Nepal</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal()">Start Learning</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Education For Every Mountain</div>
+    <h1 class="hero-title">
+      Learning<br/>
+      <em>Beyond</em><br/>
+      Borders
+    </h1>
+    <p class="hero-desc">
+      ShikshaNepal connects students in Nepal's most remote villages to world-class education — offline-first, in Nepali & local languages, powered by solar tablets and community learning centers.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="openModal()">Start Learning Free</a>
+      <a href="#how" class="btn-outline">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">48K+</div>
+        <div class="stat-label">Students Enrolled</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">77</div>
+        <div class="stat-label">Districts Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">94%</div>
+        <div class="stat-label">Completion Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Mountain SVG Background -->
+    <svg class="mountain-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#E8E0D0;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#FAF6F0;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="mtn1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#F5F0E8;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#D4CFC4;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="mtn2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#E8E3D8;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#C4BDB0;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="mtn3" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#2C3A4A;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#1A2530;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect width="600" height="700" fill="url(#skyGrad)"/>
+      <!-- Far mountains -->
+      <polygon points="0,380 80,200 160,340 240,180 320,300 400,160 480,280 560,200 600,280 600,700 0,700" fill="url(#mtn1)" opacity="0.5"/>
+      <!-- Mid mountains -->
+      <polygon points="0,440 100,260 200,380 300,220 400,360 500,240 600,340 600,700 0,700" fill="url(#mtn2)"/>
+      <!-- Front mountains dark -->
+      <polygon points="0,500 150,350 300,460 450,320 600,420 600,700 0,700" fill="url(#mtn3)"/>
+      <!-- Snow caps -->
+      <polygon points="80,200 100,220 60,220" fill="white" opacity="0.9"/>
+      <polygon points="240,180 270,210 210,210" fill="white" opacity="0.9"/>
+      <polygon points="400,160 435,195 365,195" fill="white" opacity="0.95"/>
+      <polygon points="560,200 580,218 540,218" fill="white" opacity="0.8"/>
+      <!-- Stars/dots -->
+      <circle cx="100" cy="80" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="200" cy="50" r="1" fill="white" opacity="0.5"/>
+      <circle cx="350" cy="70" r="2" fill="white" opacity="0.4"/>
+      <circle cx="480" cy="40" r="1.5" fill="white" opacity="0.5"/>
+      <circle cx="520" cy="100" r="1" fill="white" opacity="0.4"/>
+      <!-- Sun -->
+      <circle cx="480" cy="120" r="30" fill="#F0C96B" opacity="0.3"/>
+      <circle cx="480" cy="120" r="20" fill="#F0C96B" opacity="0.5"/>
+      <circle cx="480" cy="120" r="10" fill="#D4A843" opacity="0.8"/>
+      <!-- Village dots -->
+      <rect x="130" y="430" width="20" height="15" rx="2" fill="#C0392B" opacity="0.6"/>
+      <rect x="290" y="445" width="18" height="14" rx="2" fill="#C0392B" opacity="0.5"/>
+      <rect x="420" y="400" width="16" height="12" rx="2" fill="#C0392B" opacity="0.4"/>
+      <!-- Paths between villages -->
+      <path d="M150,445 Q220,440 300,452" stroke="#C0392B" stroke-width="1.5" fill="none" stroke-dasharray="4,3" opacity="0.3"/>
+      <path d="M300,452 Q360,448 420,406" stroke="#C0392B" stroke-width="1.5" fill="none" stroke-dasharray="4,3" opacity="0.3"/>
+    </svg>
+
+    <!-- Floating cards -->
+    <div class="float-card float-card-1">
+      <div class="fc-label">Today's Lesson</div>
+      <div class="fc-value">Mathematics</div>
+      <div class="fc-sub">Grade 7 · Fractions</div>
+      <div class="fc-badge">▶ Playing Now</div>
+    </div>
+
+    <div class="float-card float-card-2">
+      <div class="fc-label">New Connection</div>
+      <div class="fc-value">Dolpo District</div>
+      <div class="fc-sub">23 students joined</div>
+    </div>
+
+    <div class="float-card float-card-3">
+      <div class="fc-label">Achievement Unlocked</div>
+      <div class="fc-value">🏆 Top Learner</div>
+      <div class="fc-sub">Priya, Humla — scored 98%</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-header">
+    <div>
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">Education that works <em>without</em> the internet</h2>
+    </div>
+    <p class="section-desc">
+      Our platform is built for Nepal's reality — patchy connectivity, mountainous terrain, and multi-lingual communities. Offline-first. Solar-powered. Community-driven.
+    </p>
+  </div>
+
+  <div class="how-steps reveal">
+    <div class="step-card">
+      <div class="step-num">01 / CONNECT</div>
+      <div class="step-icon">☀️</div>
+      <div class="step-title">Solar Learning Hub</div>
+      <div class="step-desc">Community Learning Centers are set up with solar panels, ruggedized tablets, and a local server. Students learn even when there's no electricity grid.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02 / LEARN</div>
+      <div class="step-icon">📚</div>
+      <div class="step-title">Nepali-First Content</div>
+      <div class="step-desc">All courses are in Nepali, Maithili, Tamang, Newari and other local languages. Content aligned with Nepal's national curriculum, plus vocational skills.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03 / SYNC</div>
+      <div class="step-icon">🔄</div>
+      <div class="step-title">Sync When Connected</div>
+      <div class="step-desc">Progress, certificates, and messages sync automatically the moment a device reaches internet. Nothing is lost. Every step counts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-label">Platform Features</div>
+  <h2 class="section-title">Built for the mountains,<br/><em>not just the cities</em></h2>
+
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon">📡</div>
+      <div class="feature-title">Offline-First Architecture</div>
+      <div class="feature-desc">Download entire courses to your device. No internet required for learning. Sync progress whenever connectivity is available.</div>
+      <div class="feature-tag">→ Core Technology</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗣️</div>
+      <div class="feature-title">12 Local Languages</div>
+      <div class="feature-desc">Content in Nepali, Maithili, Bhojpuri, Tamang, Newari, Gurung, Magar, and more. No student left out due to language barriers.</div>
+      <div class="feature-tag">→ Accessibility</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏫</div>
+      <div class="feature-title">Teacher Dashboard</div>
+      <div class="feature-desc">Teachers in rural schools track student progress, assign lessons, and receive training modules — all without needing constant connectivity.</div>
+      <div class="feature-tag">→ For Educators</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <div class="feature-title">Certified Courses</div>
+      <div class="feature-desc">Earn government-recognized certificates in vocational skills — farming, carpentry, sewing, healthcare — for better employment opportunities.</div>
+      <div class="feature-tag">→ Certification</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👨‍👩‍👧</div>
+      <div class="feature-title">Family Learning Mode</div>
+      <div class="feature-desc">Parents and children learn together. Literacy programs for adults running in parallel with school curriculum for children.</div>
+      <div class="feature-tag">→ Community</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">District-Wide Analytics</div>
+      <div class="feature-desc">Local government officials and NGOs access real-time dashboards showing enrollment, completion rates, and learning gaps by region.</div>
+      <div class="feature-tag">→ Data & Policy</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section" id="courses">
+  <div class="courses-header">
+    <div>
+      <div class="section-label">Learning Library</div>
+      <h2 class="section-title">Courses for every <em>learner</em></h2>
+    </div>
+    <div class="course-filters">
+      <button class="filter-btn active" onclick="filterCourses('all', this)">All</button>
+      <button class="filter-btn" onclick="filterCourses('academic', this)">Academic</button>
+      <button class="filter-btn" onclick="filterCourses('vocational', this)">Vocational</button>
+      <button class="filter-btn" onclick="filterCourses('digital', this)">Digital</button>
+    </div>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid">
+    <div class="course-card" data-cat="academic">
+      <div class="course-badge">FREE</div>
+      <div class="course-emoji">📐</div>
+      <div class="course-level">Grade 6–8 · Academic</div>
+      <div class="course-title">Mathematics Fundamentals</div>
+      <div class="course-meta">48 lessons · Nepali</div>
+      <div class="course-students">👥 4,218 students</div>
+    </div>
+    <div class="course-card" data-cat="academic">
+      <div class="course-emoji">🔬</div>
+      <div class="course-level">Grade 9–10 · Academic</div>
+      <div class="course-title">Science & Environment</div>
+      <div class="course-meta">36 lessons · Nepali + Tamang</div>
+      <div class="course-students">👥 2,940 students</div>
+    </div>
+    <div class="course-card" data-cat="vocational">
+      <div class="course-badge">POPULAR</div>
+      <div class="course-emoji">🌾</div>
+      <div class="course-level">All Ages · Vocational</div>
+      <div class="course-title">Modern Farming Techniques</div>
+      <div class="course-meta">22 lessons · 6 languages</div>
+      <div class="course-students">👥 8,560 students</div>
+    </div>
+    <div class="course-card" data-cat="digital">
+      <div class="course-emoji">💻</div>
+      <div class="course-level">Youth · Digital</div>
+      <div class="course-title">Basic Computer Skills</div>
+      <div class="course-meta">30 lessons · Nepali</div>
+      <div class="course-students">👥 5,120 students</div>
+    </div>
+    <div class="course-card" data-cat="vocational">
+      <div class="course-emoji">🏥</div>
+      <div class="course-level">Adults · Vocational</div>
+      <div class="course-title">Community Health Worker</div>
+      <div class="course-meta">44 lessons · 4 languages</div>
+      <div class="course-students">👥 3,200 students</div>
+    </div>
+    <div class="course-card" data-cat="academic">
+      <div class="course-emoji">📖</div>
+      <div class="course-level">Adults · Literacy</div>
+      <div class="course-title">Adult Literacy Program</div>
+      <div class="course-meta">20 lessons · All languages</div>
+      <div class="course-students">👥 6,800 students</div>
+    </div>
+    <div class="course-card" data-cat="digital">
+      <div class="course-emoji">📱</div>
+      <div class="course-level">Youth · Digital</div>
+      <div class="course-title">Digital Finance & Banking</div>
+      <div class="course-meta">18 lessons · Nepali</div>
+      <div class="course-students">👥 1,980 students</div>
+    </div>
+    <div class="course-card" data-cat="vocational">
+      <div class="course-emoji">🧵</div>
+      <div class="course-level">Women · Vocational</div>
+      <div class="course-title">Textile & Handicraft Business</div>
+      <div class="course-meta">26 lessons · 5 languages</div>
+      <div class="course-students">👥 4,440 students</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-section" id="impact">
+  <div class="impact-grid">
+    <div class="impact-visual reveal">
+      <div class="section-label">On the Ground</div>
+      <h2 class="section-title">Real impact in <em>every district</em></h2>
+      <div class="impact-map" style="margin-top: 2rem;">
+        <!-- Nepal outline SVG -->
+        <svg viewBox="0 0 500 280" width="100%" xmlns="http://www.w3.org/2000/svg" style="position:relative">
+          <defs>
+            <linearGradient id="nepalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#F2EAD8"/>
+              <stop offset="100%" style="stop-color:#E8DFC8"/>
+            </linearGradient>
+          </defs>
+          <!-- Simplified Nepal shape -->
+          <path d="M 30,100 L 80,70 L 140,60 L 200,50 L 260,45 L 320,55 L 380,65 L 440,80 L 470,110 L 460,140 L 430,160 L 400,175 L 360,185 L 320,190 L 280,195 L 240,200 L 200,195 L 160,185 L 120,170 L 80,155 L 40,140 Z"
+            fill="url(#nepalGrad)" stroke="#D4A843" stroke-width="2"/>
+          <!-- Mountain icons -->
+          <text x="200" y="110" font-size="16" text-anchor="middle">🏔️</text>
+          <text x="300" y="100" font-size="14" text-anchor="middle">🏔️</text>
+          <text x="380" y="115" font-size="12" text-anchor="middle">🏔️</text>
+
+          <!-- Pulse dots for active districts -->
+          <circle cx="150" cy="140" r="5" fill="#C0392B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" repeatCount="indefinite" opacity="0"/>
+          </circle>
+          <circle cx="150" cy="140" r="5" fill="#C0392B"/>
+
+          <circle cx="240" cy="155" r="5" fill="#C0392B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="240" cy="155" r="5" fill="#C0392B"/>
+
+          <circle cx="320" cy="148" r="5" fill="#C0392B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="320" cy="148" r="5" fill="#C0392B"/>
+
+          <circle cx="100" cy="130" r="5" fill="#6B8C6B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" begin="0.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="100" cy="130" r="5" fill="#6B8C6B"/>
+
+          <circle cx="400" cy="145" r="5" fill="#6B8C6B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" begin="1.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="400" cy="145" r="5" fill="#6B8C6B"/>
+
+          <circle cx="280" cy="170" r="5" fill="#C0392B" opacity="0.8">
+            <animate attributeName="r" from="5" to="12" dur="1.5s" begin="1.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="280" cy="170" r="5" fill="#C0392B"/>
+
+          <!-- Labels -->
+          <text x="155" y="125" font-size="9" fill="#7A6E64">Humla</text>
+          <text x="245" y="142" font-size="9" fill="#7A6E64">Dolpo</text>
+          <text x="325" y="135" font-size="9" fill="#7A6E64">Solukhumbu</text>
+
+          <!-- Legend -->
+          <circle cx="30" cy="250" r="5" fill="#C0392B"/>
+          <text x="40" y="254" font-size="9" fill="#7A6E64">Active Hub</text>
+          <circle cx="110" cy="250" r="5" fill="#6B8C6B"/>
+          <text x="120" y="254" font-size="9" fill="#7A6E64">Expanding</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <ul class="impact-stats-list">
+        <li class="impact-stat">
+          <div class="impact-stat-num">48K</div>
+          <div class="impact-stat-info">
+            <div class="impact-stat-title">Students Currently Learning</div>
+            <div class="impact-stat-desc">Across 77 districts, from Taplejung to Darchula, children and adults are learning daily.</div>
+            <div class="impact-progress"><div class="impact-progress-fill" style="width: 82%"></div></div>
+          </div>
+        </li>
+        <li class="impact-stat">
+          <div class="impact-stat-num">312</div>
+          <div class="impact-stat-info">
+            <div class="impact-stat-title">Community Learning Hubs</div>
+            <div class="impact-stat-desc">Solar-powered learning centers built in partnership with local government and communities.</div>
+            <div class="impact-progress"><div class="impact-progress-fill" style="width: 65%"></div></div>
+          </div>
+        </li>
+        <li class="impact-stat">
+          <div class="impact-stat-num">89%</div>
+          <div class="impact-stat-info">
+            <div class="impact-stat-title">Girl Enrollment Rate</div>
+            <div class="impact-stat-desc">One of our proudest metrics — girls in remote areas are accessing education at near-equal rates.</div>
+            <div class="impact-progress"><div class="impact-progress-fill" style="width: 89%"></div></div>
+          </div>
+        </li>
+        <li class="impact-stat">
+          <div class="impact-stat-num">6.2K</div>
+          <div class="impact-stat-info">
+            <div class="impact-stat-title">Certificates Issued</div>
+            <div class="impact-stat-desc">Graduates are gaining employment, starting small businesses, and training others in their villages.</div>
+            <div class="impact-progress"><div class="impact-progress-fill" style="width: 58%"></div></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="stories">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-label">Student Stories</div>
+      <h2 class="section-title">Voices from the <em>mountains</em></h2>
+    </div>
+    <p class="section-desc">
+      Real stories from real students across Nepal — each one a reminder of why accessible education matters so deeply.
+    </p>
+  </div>
+
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">
+        Before ShikshaNepal, I had to walk 4 hours to reach the nearest school. Now I learn mathematics and science in my own village, in my own language. I am preparing for SLC exams for the first time in my life.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">🧒</div>
+        <div>
+          <div class="author-name">Bikram Gurung</div>
+          <div class="author-role">Student, Grade 9</div>
+          <div class="author-location">📍 Gorkha District</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card featured">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">
+        As a teacher, I now have 40 students instead of 8. The offline content means class happens even during the monsoon when roads flood. This platform changed what teaching in rural Nepal looks like.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div>
+          <div class="author-name">Sunita Tamang</div>
+          <div class="author-role">Teacher & Hub Coordinator</div>
+          <div class="author-location">📍 Taplejung District</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">
+        I completed the textile business course at 38 years old. I never thought I would study again. Now I run a small handicraft business and teach other women in my village.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🦱</div>
+        <div>
+          <div class="author-name">Maya Sherpa</div>
+          <div class="author-role">Vocational Graduate</div>
+          <div class="author-location">📍 Solukhumbu District</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join-section" id="join">
+  <div class="section-label" style="justify-content: center; color: rgba(255,255,255,0.6);">
+    <span style="background: rgba(255,255,255,0.3); height: 1px; width: 32px; display: block;"></span>
+    Join The Movement
+  </div>
+  <h2 class="section-title">Give every Nepali child<br/><em style="color: var(--gold-light)">the right to learn</em></h2>
+  <p class="section-desc" style="max-width: 500px; text-align: center; margin: 0 auto 3rem;">
+    Whether you're a student, teacher, NGO, government body, or donor — there's a place for you in Nepal's education revolution.
+  </p>
+  <div class="join-actions">
+    <a href="#" class="btn-white" onclick="openModal()">Start Learning Free</a>
+    <a href="#" class="btn-ghost">Become a Hub Partner</a>
+    <a href="#" class="btn-ghost">Support This Work</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Shiksha<span style="color:white">Nepal</span></a>
+      <p class="footer-tagline">
+        Bridging the education gap in Nepal's most remote communities through technology, language, and community.
+      </p>
+      <div class="footer-nepali">सबैको लागि शिक्षा</div>
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:0.5rem;">
+        (Education for Everyone)
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Learning Hubs</a></li>
+        <li><a href="#">Teacher Portal</a></li>
+        <li><a href="#">Offline Mode</a></li>
+        <li><a href="#">Certificates</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Organization</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Impact</a></li>
+        <li><a href="#">Partners & NGOs</a></li>
+        <li><a href="#">Government Portal</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 ShikshaNepal. Registered NGO, Kathmandu, Nepal.</div>
+    <div class="footer-love">Made with <span>♥</span> for every child in Nepal</div>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+
+    <!-- FORM VIEW -->
+    <div class="modal-form-view" id="modalFormView">
+      <div class="modal-header">
+        <h2>Start Learning Today</h2>
+        <p>Free for all students. No internet required.</p>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="inputFirstName" placeholder="Ramesh"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="inputLastName" placeholder="Thapa"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <select id="inputDistrict">
+            <option>Select your district...</option>
+            <option>Kathmandu</option>
+            <option>Dolakha</option>
+            <option>Humla</option>
+            <option>Solukhumbu</option>
+            <option>Gorkha</option>
+            <option>Taplejung</option>
+            <option>Dolpo</option>
+            <option>Jumla</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>I am a...</label>
+          <select id="inputRole">
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Parent</option>
+            <option>NGO / Organization</option>
+            <option>Government Official</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Phone / Email (Optional)</label>
+          <input type="text" placeholder="For receiving your certificate"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="btn-primary" onclick="submitForm(); return false;" style="flex:1; text-align:center;">Create Free Account →</a>
+        <button class="btn-close" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- THANK YOU VIEW -->
+    <div class="modal-thanks-view" id="modalThanksView">
+      <div class="thanks-checkmark">
+        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="thanks-nepali">धन्यवाद!</div>
+      <h2 class="thanks-title">Thank You for Joining<br/>ShikshaNepal 🏔️</h2>
+      <p class="thanks-subtitle">
+        Your registration has been received. You are now part of a growing movement bringing education to every corner of Nepal.
+      </p>
+      <div class="thanks-divider"></div>
+      <div class="thanks-details">
+        <div class="thanks-detail-row">
+          <span class="td-icon">👤</span>
+          <span>Welcome, <strong id="thanksName">Learner</strong>!</span>
+        </div>
+        <div class="thanks-detail-row">
+          <span class="td-icon">📍</span>
+          <span>District: <strong id="thanksDistrict">Nepal</strong></span>
+        </div>
+        <div class="thanks-detail-row">
+          <span class="td-icon">📱</span>
+          <span>Our team will contact you with your <strong>offline learning pack</strong> link within 24 hours.</span>
+        </div>
+        <div class="thanks-detail-row">
+          <span class="td-icon">🎁</span>
+          <span>You've unlocked <strong>3 free starter courses</strong> — available immediately.</span>
+        </div>
+      </div>
+      <div class="thanks-actions">
+        <button class="btn-primary" onclick="closeModal()" style="width:100%; border:none; cursor:pointer; font-size:0.9rem; padding: 1rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;">
+          Start Exploring Courses →
+        </button>
+        <div class="thanks-share">
+          <button class="share-btn" onclick="copyShareLink()">🔗 Copy Link</button>
+          <button class="share-btn">📱 Share via Viber</button>
+          <button class="share-btn">💬 Share via WhatsApp</button>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;">
+          Help spread education — share ShikshaNepal with someone who needs it.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Modal
+  function openModal() {
+    // Reset to form view each time
+    document.getElementById('modalFormView').style.display = '';
+    document.getElementById('modalThanksView').classList.remove('visible');
+    document.getElementById('signupModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('signupModal').classList.remove('open');
+    // Reset after animation
+    setTimeout(() => {
+      document.getElementById('modalFormView').style.display = '';
+      document.getElementById('modalThanksView').classList.remove('visible');
+    }, 400);
+  }
+
+  function submitForm() {
+    const firstName = document.getElementById('inputFirstName').value.trim();
+    const lastName = document.getElementById('inputLastName').value.trim();
+    const district = document.getElementById('inputDistrict').value;
+
+    // Populate thank you details
+    const name = (firstName || 'Learner') + (lastName ? ' ' + lastName : '');
+    document.getElementById('thanksName').textContent = name;
+    document.getElementById('thanksDistrict').textContent =
+      (district && district !== 'Select your district...') ? district : 'Nepal';
+
+    // Animate transition: fade out form, fade in thanks
+    const formView = document.getElementById('modalFormView');
+    formView.style.opacity = '0';
+    formView.style.transform = 'translateY(-12px)';
+    formView.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+    setTimeout(() => {
+      formView.style.display = 'none';
+      const thanksView = document.getElementById('modalThanksView');
+      thanksView.classList.add('visible');
+    }, 320);
+  }
+
+  function copyShareLink() {
+    navigator.clipboard.writeText('https://shikshanepan.org').then(() => {
+      const btn = event.target;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '🔗 Copy Link', 2000);
+    });
+  }
+
+  document.getElementById('signupModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Course filters
+  function filterCourses(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const text = el.textContent;
+      const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+      const suffix = text.replace(/[0-9.]/g, '');
+      let start = 0;
+      const duration = 1800;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (num < 100 ? (num * eased).toFixed(num % 1 !== 0 ? 0 : 0) : Math.floor(num * eased)) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = text;
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      heroObserver.disconnect();
+    }
+  }, { threshold: 0.5 });
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) heroObserver.observe(statsEl);
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    if (link.getAttribute('href') === '#') return;
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
